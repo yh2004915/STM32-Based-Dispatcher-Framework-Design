@@ -63,6 +63,7 @@ void UART_init(int baudrate)
     USART_InitStructure.USART_Parity = USART_Parity_No;
     USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
     USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;
+    USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
     USART_ITConfig(USART1, USART_IT_IDLE, ENABLE);
     USART_Init(USART1, &USART_InitStructure);
     USART_Cmd(USART1, ENABLE);
